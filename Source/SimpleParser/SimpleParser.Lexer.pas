@@ -472,6 +472,7 @@ function TmwBasePasLex.GetPosXY: TTokenPoint;
 begin
   Result.Y := FTokenLine + 1;
   Result.X := FTokenPos - FTokenLinePos + 1;
+  Result.LineSeq := FLineSeq + 1;
 end;
 
 function TmwBasePasLex.GetRunPos: Integer;
