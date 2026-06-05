@@ -4382,7 +4382,10 @@ begin
   if ExID = ptAlign then
   begin
     NextToken;
-    RecordAlignValue;
+    if TokenID = ptRoundOpen then
+      SimpleExpression
+    else
+      RecordAlignValue;
   end;
 end;
 
