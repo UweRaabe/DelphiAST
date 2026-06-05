@@ -292,7 +292,6 @@ type
     function IsIdentifiers(AChar: Char): Boolean; inline;
     function HashValue(AChar: Char): Integer;
     function EvaluateComparison(AValue1: Extended; const AOper: String; AValue2: Extended): Boolean;
-    function EvaluateConditionalExpression(const AParams: String): Boolean;
     procedure IncludeFile;
     function GetIncludeFileNameFromToken(const IncludeToken: string): string;
     function GetOrigin: string;
@@ -303,6 +302,8 @@ type
     function GetFileName: string;
     procedure UpdateScopedEnums;
     procedure DoOnComment(const CommentText: string);
+  strict protected
+    function EvaluateConditionalExpression(const AParams: String): Boolean; virtual;
   protected
     procedure SetOrigin(const NewValue: string); virtual;
   public
