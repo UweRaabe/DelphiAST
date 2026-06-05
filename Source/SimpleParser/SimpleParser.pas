@@ -212,6 +212,8 @@ type
     procedure SetIncludeHandler(IncludeHandler: IIncludeHandler);
     function GetOnComment: TCommentEvent;
     procedure SetOnComment(const Value: TCommentEvent);
+  strict protected
+    function CreateLexer: TmwPasLex; virtual;
   protected
     procedure Expected(Sym: TptTokenKind); virtual;
     procedure ExpectedEx(Sym: TptTokenKind); virtual;
@@ -739,7 +741,7 @@ end;
 constructor TmwSimplePasPar.Create;
 begin
   inherited Create;
-  FLexer := TmwPasLex.Create;
+  FLexer := CreateLexer;
   FLexer.OnCompDirect := HandlePtCompDirect;
   FLexer.OnDefineDirect := HandlePtDefineDirect;
   FLexer.OnElseDirect := HandlePtElseDirect;
@@ -760,6 +762,11 @@ begin
 
   FLexer.Free;
   inherited Destroy;
+end;
+
+function TmwSimplePasPar.CreateLexer: TmwPasLex;
+begin
+  Result := TmwPasLex.Create;
 end;
 
 {next two check for ptNull and ExpectedFatal for an EOF Error}
