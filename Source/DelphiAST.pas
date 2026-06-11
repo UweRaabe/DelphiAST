@@ -122,6 +122,7 @@ type
     procedure ExceptionBlockElseBranch; override;
     procedure ExceptionHandler; override;
     procedure ExceptionVariable; override;
+    procedure ExplicitType; override;
     procedure ExportedHeading; override;
     procedure ExportsClause; override;
     procedure ExportsElement; override;
@@ -1247,6 +1248,12 @@ begin
   finally
     FStack.Pop;
   end;
+end;
+
+procedure TPasSyntaxTreeBuilder.ExplicitType;
+begin
+  inherited;
+  FStack.Peek.SetAttribute(anType, 'strong');
 end;
 
 procedure TPasSyntaxTreeBuilder.ExportedHeading;
